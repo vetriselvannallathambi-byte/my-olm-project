@@ -1,0 +1,124 @@
+{
+    "manifest_version": 3,
+    "name": "OLM - Online Learning Motivation",
+    "short_name": "OLM",
+    "description": "Track your study time and stay focused on learning. Role-based tracking and blocking for students.",
+    "version": "2.1.0",
+    "action": {
+        "default_icon": {
+            "16": "icons/icon-128.png",
+            "32": "icons/icon-128.png",
+            "48": "icons/icon-128.png",
+            "128": "icons/icon-128.png"
+        },
+        "default_popup": "popup/popup.html",
+        "default_title": "OLM - Learning Tracker"
+    },
+    "icons": {
+        "16": "icons/icon-128.png",
+        "32": "icons/icon-128.png",
+        "48": "icons/icon-128.png",
+        "128": "icons/icon-128.png"
+    },
+    "permissions": [
+        "storage",
+        "tabs",
+        "alarms",
+        "activeTab",
+        "webNavigation",
+        "declarativeNetRequest",
+        "declarativeNetRequestWithHostAccess"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "externally_connectable": {
+        "matches": [
+            "http://localhost:*/*",
+            "http://127.0.0.1:*/*"
+        ]
+    },
+    "background": {
+        "service_worker": "background/service-worker.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "http://localhost:*/*",
+                "http://127.0.0.1:*/*"
+            ],
+            "js": [
+                "content/pwa-bridge.js"
+            ],
+            "run_at": "document_start"
+        },
+        {
+            "matches": [
+                "https://*.nptel.ac.in/*",
+                "https://*.coursera.org/*",
+                "https://*.edx.org/*",
+                "https://*.wikipedia.org/*",
+                "https://*.khanacademy.org/*",
+                "https://*.youtube.com/*",
+                "https://*.udemy.com/*",
+                "https://*.skillshare.com/*",
+                "https://*.linkedin.com/*",
+                "https://*.pluralsight.com/*",
+                "https://*.codecademy.com/*",
+                "https://*.freecodecamp.org/*",
+                "https://*.leetcode.com/*",
+                "https://*.hackerrank.com/*",
+                "https://*.geeksforgeeks.org/*",
+                "https://*.stackoverflow.com/*",
+                "https://*.github.com/*",
+                "https://*.w3schools.com/*",
+                "https://developer.mozilla.org/*",
+                "https://*.unacademy.com/*",
+                "https://*.byjus.com/*",
+                "https://*.vedantu.com/*",
+                "https://*.swayam.gov.in/*",
+                "https://*.brilliant.org/*",
+                "https://*.duolingo.com/*",
+                "https://*.kaggle.com/*",
+                "https://*.udacity.com/*",
+                "https://*.masterclass.com/*",
+                "https://*.codewars.com/*",
+                "https://*.exercism.org/*",
+                "https://*.codingame.com/*",
+                "https://*.topcoder.com/*",
+                "https://*.toppr.com/*",
+                "https://*.physicswallah.live/*",
+                "https://*.testbook.com/*",
+                "https://medium.com/*",
+                "https://dev.to/*",
+                "https://scholar.google.com/*",
+                "https://*.researchgate.net/*",
+                "https://*.academia.edu/*"
+            ],
+            "js": [
+                "content/tracker.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "blocked/blocked.html",
+                "icons/*"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ],
+    "commands": {
+        "_execute_action": {
+            "suggested_key": {
+                "default": "Ctrl+Shift+L"
+            },
+            "description": "Open OLM popup"
+        }
+    },
+    "incognito": "not_allowed"
+}

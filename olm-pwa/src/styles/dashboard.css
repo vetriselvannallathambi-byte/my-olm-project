@@ -1,0 +1,993 @@
+/* =====================================================
+   OLM - DASHBOARD STYLES
+   Layout and role-specific dashboard styling
+   ===================================================== */
+
+/* =====================================================
+   LAYOUT
+   ===================================================== */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #fff0f5 0%, #fff7ed 100%);
+    /* Pink to Orange pastel */
+    border-right: 1px solid rgba(236, 72, 153, 0.1);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    transition: width 0.3s ease, padding 0.3s ease;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.05);
+    /* Soft shadow */
+}
+
+/* Dark mode override */
+[data-theme="dark"] .sidebar {
+    background: linear-gradient(180deg, #2a202e 0%, #2c2225 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Sidebar Toggle Button */
+.sidebar-toggle {
+    position: absolute;
+    top: 50%;
+    right: -14px;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    background: var(--surface-glass);
+    border: 1px solid var(--surface-border-bright);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    z-index: 10;
+    box-shadow: var(--shadow-md);
+}
+
+.sidebar-toggle:hover {
+    background: linear-gradient(135deg, var(--color-primary-from), var(--color-secondary-from));
+    color: white;
+    border-color: transparent;
+    box-shadow: var(--shadow-glow-accent);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Collapsed Sidebar State */
+.sidebar.collapsed {
+    width: 76px;
+    padding: var(--space-4);
+}
+
+.sidebar.collapsed .sidebar-logo {
+    justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-logo-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+}
+
+.sidebar.collapsed .sidebar-nav-item {
+    justify-content: center;
+    padding: var(--space-3);
+}
+
+.sidebar.collapsed .sidebar-nav-item span {
+    font-size: 1.25rem;
+}
+
+.sidebar.collapsed .sidebar-user {
+    justify-content: center;
+    padding: var(--space-3);
+}
+
+.sidebar.collapsed .sidebar-user-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: var(--font-size-sm);
+}
+
+/* Layout adjustment when sidebar collapsed */
+.app-layout.sidebar-collapsed .main-content {
+    margin-left: 76px;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+}
+
+.sidebar-logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--color-primary-from), var(--color-secondary-from));
+    box-shadow: var(--shadow-glow-cyan);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    animation: pulseGlow 3s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+.sidebar-logo-text {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.sidebar-nav {
+    flex: 1;
+}
+
+.sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    margin-bottom: var(--space-1);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    width: 100%;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.sidebar-nav-item:hover {
+    background: var(--surface-glass-light);
+    color: var(--text-primary);
+}
+
+.sidebar-nav-item.active {
+    background: linear-gradient(90deg, rgba(236, 72, 153, 0.15), rgba(249, 115, 22, 0.1));
+    color: #db2777;
+    position: relative;
+    border-radius: var(--radius-lg);
+}
+
+.sidebar-nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 60%;
+    background: linear-gradient(to bottom, #ec4899, #f97316);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--surface-glass-light);
+    border-radius: var(--radius-lg);
+    margin-top: auto;
+    border: 1px solid var(--surface-border);
+}
+
+.sidebar-user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-primary-400), var(--color-primary-600));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.sidebar-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-user-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-user-role {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    text-transform: capitalize;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 260px;
+    padding: var(--space-8);
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+/* =====================================================
+   DASHBOARD HEADER
+   ===================================================== */
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-8);
+}
+
+.dashboard-greeting {
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-title {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.dashboard-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin-top: var(--space-1);
+}
+
+.dashboard-actions {
+    display: flex;
+    gap: var(--space-3);
+}
+
+/* =====================================================
+   STUDENT DASHBOARD
+   ===================================================== */
+.student-dashboard {
+    display: grid;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    /* Wider sidebar for stats/heatmap */
+    gap: var(--space-8);
+}
+
+.student-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.student-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Level card with hero styling */
+.level-card {
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    border-radius: 24px;
+    /* More rounded */
+    padding: var(--space-8);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -10px rgba(236, 72, 153, 0.5);
+}
+
+.level-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+}
+
+.level-card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.level-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.level-card-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+}
+
+.level-card-info h2 {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-1);
+}
+
+.level-card-info h3 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+}
+
+.level-card-progress {
+    margin-top: var(--space-4);
+}
+
+.level-card-progress-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.level-card-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f97316, #fbbf24);
+    /* Orange to Amber */
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+}
+
+.level-card-progress-text {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-2);
+    font-size: var(--font-size-sm);
+    opacity: 0.8;
+}
+
+/* Quick stats row */
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+}
+
+.quick-stat {
+    background: var(--color-bg-secondary);
+    border: 1px solid transparent;
+    border-radius: 24px;
+    padding: var(--space-5);
+    text-align: center;
+    transition: all var(--transition-normal);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.quick-stat:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
+    background: white;
+}
+
+.quick-stat:hover {
+    border-color: var(--color-primary-500);
+    transform: translateY(-2px);
+}
+
+.quick-stat-icon {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-2);
+}
+
+.quick-stat-value {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.quick-stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* =====================================================
+   TEACHER DASHBOARD
+   ===================================================== */
+.teacher-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-4);
+}
+
+.student-card {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    transition: all var(--transition-normal);
+}
+
+.student-card:hover {
+    border-color: var(--color-primary-500);
+    box-shadow: var(--shadow-lg);
+}
+
+.student-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.student-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-primary-400), var(--color-primary-600));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: var(--font-size-lg);
+}
+
+.student-name {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.student-email {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.student-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+}
+
+.student-stat {
+    text-align: center;
+    padding: var(--space-2);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+}
+
+.student-stat-value {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.student-stat-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+/* Risk indicator */
+.risk-badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+}
+
+.risk-badge.low {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.risk-badge.medium {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+.risk-badge.high {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+/* =====================================================
+   MANAGEMENT DASHBOARD
+   ===================================================== */
+.management-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.institution-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+}
+
+.institution-stat {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+}
+
+.institution-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+}
+
+.institution-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.institution-stat-icon.students {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.institution-stat-icon.xp {
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.institution-stat-icon.streak {
+    background: rgba(249, 115, 22, 0.1);
+}
+
+.institution-stat-icon.active {
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.institution-stat-change {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-full);
+}
+
+.institution-stat-change.positive {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.institution-stat-change.negative {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.institution-stat-value {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.institution-stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-top: var(--space-1);
+}
+
+/* Chart container */
+.chart-container {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+}
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+}
+
+.chart-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* =====================================================
+   RESPONSIVE STYLES
+   ===================================================== */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform var(--transition-normal);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .student-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .institution-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .main-content {
+        padding: var(--space-4);
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+    }
+
+    .quick-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .institution-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   ENHANCED UI/UX STYLES
+   Modern glassmorphism, animations, and effects
+   ===================================================== */
+
+/* Glowing button effect */
+.btn-glow {
+    position: relative;
+    animation: glow-pulse 2s ease-in-out infinite;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.btn-glow::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899, #6366f1);
+    background-size: 300% 300%;
+    border-radius: inherit;
+    z-index: -1;
+    animation: gradient-shift 3s ease infinite;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.btn-glow:hover::before {
+    opacity: 0.7;
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 4px 25px rgba(99, 102, 241, 0.6);
+    }
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Glassmorphism card */
+.card-glass {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Enhanced quick stats with hover effects */
+.quick-stat {
+    position: relative;
+    overflow: hidden;
+}
+
+.quick-stat::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(99, 102, 241, 0.1),
+            transparent);
+    transition: 0.5s;
+}
+
+.quick-stat:hover::after {
+    left: 100%;
+}
+
+/* Animated counter effect */
+.quick-stat-value {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.quick-stat:hover .quick-stat-value {
+    transform: scale(1.1);
+}
+
+/* Level card enhanced animations */
+.level-card {
+    background: linear-gradient(135deg,
+            #6366f1 0%,
+            #8b5cf6 50%,
+            #a855f7 100%);
+    background-size: 200% 200%;
+    animation: gradient-bg 5s ease infinite;
+}
+
+@keyframes gradient-bg {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Shimmer effect for loading states */
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.1),
+            transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* Enhanced sidebar with glass effect */
+.sidebar {
+    background: linear-gradient(180deg,
+            rgba(30, 41, 59, 0.95),
+            rgba(15, 23, 42, 0.98));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Smooth page transitions */
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.5s ease-out both;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Bounce animation for icons */
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.icon-bounce:hover {
+    animation: bounce 0.5s ease;
+}
+
+/* Focus ring for accessibility */
+.btn:focus-visible,
+.sidebar-nav-item:focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 2px;
+}
+
+/* Improved scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary-500);
+}
+
+/* Card hover lift effect */
+.card-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(99, 102, 241, 0.2);
+}
+
+/* Gradient text */
+.gradient-text {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Pulse animation for notifications */
+.pulse-notification {
+    animation: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Success glow */
+.success-glow {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+}
+
+/* Warning glow */
+.warning-glow {
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+}
+
+/* Confetti container (for celebrations) */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+}

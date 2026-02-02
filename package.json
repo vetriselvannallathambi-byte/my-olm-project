@@ -1,0 +1,13 @@
+{
+    "name": "olm-project",
+    "version": "1.0.0",
+    "private": true,
+    "workspaces": [
+        "olm-pwa"
+    ],
+    "scripts": {
+        "pwa:dev": "npm run dev -w olm-pwa",
+        "pwa:build": "npm run build -w olm-pwa",
+        "pwa:test": "npm run test -w olm-pwa"
+    }
+}
